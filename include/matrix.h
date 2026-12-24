@@ -13,9 +13,9 @@
 
     why ? because when we access the matrix,
     computer will automatically 
-    load it into L1 memory cache
+    load it into L1 cpu cache
 */
-typedef struct {
+typedef struct Matrix {
     int rows;
     int cols;
     float *data;
@@ -29,7 +29,7 @@ void matrix_zero(Matrix *m);
 //init & utility funcs
 void matrix_fill_random(Matrix *m , float scale);
 void matrix_add_bias(Matrix *Z, const Matrix *b);
-void matrix_print(Matrix *m);
+void matrix_print(const Matrix *m, const char *name);
 
 //multiplication
 // c = a*b
@@ -37,5 +37,5 @@ void matrix_mul(Matrix *c, const Matrix *A, const Matrix *B);
 // c = A^T * B
 void matrix_mul_tn(Matrix *c, const Matrix *A, const Matrix *B);
 // c = A * B^T
-void matrix_mul_tn(Matrix *c, const Matrix *A, const Matrix *B);
+void matrix_mul_nt(Matrix *c, const Matrix *A, const Matrix *B);
 #endif
