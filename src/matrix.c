@@ -3,7 +3,6 @@
 #include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
-#include <math.h>
 
 Matrix matrix_create(int rows, int cols){
     Matrix m;
