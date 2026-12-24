@@ -70,6 +70,10 @@ Dataset mnist_load(const char *img_path, const char *label_path){
     }
 
     for(int i = 0; i < count; i++){
+        if (label_buf[i] > 9) {
+            fprintf(stderr, "err: invalid label %u at index %d\n", label_buf[i], i);
+            exit(EXIT_FAILURE);
+        }
         ds.labels.data[i * 10 + label_buf[i]] = 1.0f;
     }
 
@@ -91,4 +95,35 @@ Dataset mnist_load(const char *img_path, const char *label_path){
     fclose(label_fp);
 
     return ds;
+}
+
+void mnist_free(Dataset *x){
+    if(!x)return;
+    matrix_free(&x->images);
+    matrix_free(&x->labels);
+    x->count = 0;
+}
+
+void mnist_print_sample(const Dataset *x, int index) {
+    if (!x || index < 0 || index >= x->count) return;
+    
+    int label = -1;
+    for (int j = 0; j < 10; j++) {
+        if (x->labels.data[index * 10 + j] > 0.5f) {
+            label = j;
+            break;
+        }
+    }
+
+    printf("Sample #%d | Label: %d\n", index, label);
+    for (int r = 0; r < 28; r++) {
+        for (int c = 0; c < 28; c++) {
+            float px = x->images.data[index * x->images.cols + r * 28 + c];
+            if (px > 0.7f)      printf("##");
+            else if (px > 0.3f) printf("++");
+            else if (px > 0.1f) printf("..");
+            else                printf("  ");
+        }
+        printf("\n");
+    }
 }
