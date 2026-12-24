@@ -8,8 +8,8 @@
     index = r * cols + c
 
     example if we have a 2x3 matrix
-    row[0] -> data[0], data[1], data[3]
-    row[1] -> data[4], data[5], data[6]
+    row[0] -> data[0], data[1], data[2]; 
+    row[1] -> data[3], data[4], data[5]
 
     why ? because when we access the matrix,
     computer will automatically 

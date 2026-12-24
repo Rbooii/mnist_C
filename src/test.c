@@ -19,5 +19,9 @@ int main(void){
     Matrix c = matrix_create(2, 1);
     matrix_mul(&c, &a, &b);
     matrix_print(&c, "c");
+
+    matrix_free(&a);
+    matrix_free(&b);
+    matrix_free(&c);
     return 0;
 }

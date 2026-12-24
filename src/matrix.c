@@ -22,6 +22,7 @@ Matrix matrix_create(int rows, int cols){
 }
 
 void matrix_free(Matrix *m){
+    if(m == NULL) return;
     if(m != NULL && m->data){
         free(m->data);
         m->data = NULL;
@@ -77,6 +78,47 @@ void matrix_mul(Matrix *c, const Matrix *A, const Matrix *B){
             for(int k = 0; k < B->cols; k++){
                 c->data[i*c->cols+k] += val*B->data[j*B->cols+k];
             }
+        }
+    }
+}
+
+
+// A^T * B
+void matrix_mul_tn(Matrix *c, const Matrix *A, const Matrix *B){
+    if(A->rows != B->rows || c->rows != A->cols || c->cols != B->cols) {
+        fprintf(
+            stderr,
+            "err : matrix multiplication size mismatch"
+        );
+        exit(EXIT_FAILURE);
+    }
+    matrix_zero(c);
+    for (int k = 0; k < A->rows; k++) {
+        for (int i = 0; i < A->cols; i++) {
+            float a_val = A->data[k * A->cols + i]; // sama dengan A^T[i, k]
+            for (int j = 0; j < B->cols; j++) {
+                c->data[i * c->cols + j] += a_val * B->data[k * B->cols + j];
+            }
+        }
+    }
+}
+
+void matrix_mul_nt(Matrix *c, const Matrix *A, const Matrix *B) {
+    if(A->cols != B->cols || c->rows != A->rows || c->cols != B->rows) {
+        fprintf(
+            stderr,
+            "err : matrix multiplication size mismatch"
+        );
+        exit(EXIT_FAILURE);
+    }
+    matrix_zero(c);
+    for (int i = 0; i < A->rows; i++) {
+        for (int j = 0; j < B->rows; j++) {
+            float sum = 0.0f;
+            for (int k = 0; k < A->cols; k++) {
+                sum += A->data[i * A->cols + k] * B->data[j * B->cols + k]; // B^T[k, j]
+            }
+            c->data[i * c->cols + j] = sum;
         }
     }
 }
