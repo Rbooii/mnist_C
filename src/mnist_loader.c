@@ -5,7 +5,7 @@
 #include <stdlib.h>
 #include <stdint.h>
 
-// Helper internal (static): membalik 4 byte dari Big-Endian ke Little-Endian
+// Helper internal buat balik 4 byte dari Big-Endian ke Little-Endian
 static uint32_t reverse_int(uint32_t val) {
     return ((val & 0xFF000000) >> 24) |
            ((val & 0x00FF0000) >> 8)  |

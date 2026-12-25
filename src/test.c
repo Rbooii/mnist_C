@@ -13,10 +13,7 @@ int main(void) {
     return 0;
 }
 
-/*
-gcc -std=c17 -Wall -Wextra -Iinclude src/test.c src/matrix.c -lm -o build/test
-gcc -std=c17 -Wall -Wextra -Iinclude src/test.c src/mnist_loader.c src/matrix.c -lm -o build/test
- */
+
 
 // int main(void){
 //     Matrix a = matrix_create(2, 2);
