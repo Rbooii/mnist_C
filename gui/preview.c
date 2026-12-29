@@ -1,3 +1,7 @@
+// this is a program to view current data, written in C/SDL3 libary for ease
+// even tho this GUI program uses external library, 
+// the NN/Mnist digit recognition code 100% guaranteed remain clean from any external ML libraries
+
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 #include <stdio.h>

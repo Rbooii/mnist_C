@@ -14,7 +14,6 @@ int main(void) {
 }
 
 
-
 // int main(void){
 //     Matrix a = matrix_create(2, 2);
 //     a.data[0 * a.cols + 0] = 2.0f;   
