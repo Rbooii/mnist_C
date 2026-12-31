@@ -35,6 +35,6 @@ void nn_update(Network *net, float learning_rate);
 // Evaluasi & Simpan/Muat Model
 int nn_predict_row(const Matrix *A2, int row);
 void nn_save(const Network *net, const char *path);
-void nn_load(Network *net, const char *path);
+int nn_load(Network *net, const char *path);
 
 #endif

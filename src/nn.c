@@ -38,7 +38,7 @@ static void softmax_forward(Matrix *A, const Matrix *Z) {
 }
 
 Network nn_create(int input_size, int hidden_size, int output_size, int batch_size) {
-    Network net;
+    Network net = {0};
     net.input_size  = input_size;
     net.hidden_size = hidden_size;
     net.output_size = output_size;
@@ -69,7 +69,7 @@ Network nn_create(int input_size, int hidden_size, int output_size, int batch_si
     net.db2 = matrix_create(1, output_size);
 
     net.dA1 = matrix_create(batch_size, hidden_size);
-    net.dA1 = matrix_create(batch_size, hidden_size);
+    net.dZ1 = matrix_create(batch_size, hidden_size);
     net.dW1 = matrix_create(input_size, hidden_size);
     net.db1 = matrix_create(1, hidden_size);
 
@@ -211,16 +211,26 @@ void nn_save(const Network *net, const char *path) {
     printf("Model tersimpan ke %s\n", path);
 }
 
-void nn_load(Network *net, const char *path) {
+static int read_matrix(Matrix *m, FILE *fp) {
+    size_t n = (size_t)m->rows * m->cols;
+    return fread(m->data, sizeof(float), n, fp) == n;
+}
+
+int nn_load(Network *net, const char *path) {
     FILE *fp = fopen(path, "rb");
     if (!fp) {
         fprintf(stderr, "err: gagal membuka %s untuk memuat model\n", path);
-        return;
+        return 0;
     }
-    fread(net->w1.data, sizeof(float), (size_t)net->w1.rows * net->w1.cols, fp);
-    fread(net->b1.data, sizeof(float), (size_t)net->b1.rows * net->b1.cols, fp);
-    fread(net->w2.data, sizeof(float), (size_t)net->w2.rows * net->w2.cols, fp);
-    fread(net->b2.data, sizeof(float), (size_t)net->b2.rows * net->b2.cols, fp);
+    int ok = read_matrix(&net->w1, fp)
+          && read_matrix(&net->b1, fp)
+          && read_matrix(&net->w2, fp)
+          && read_matrix(&net->b2, fp);
     fclose(fp);
+    if (!ok) {
+        fprintf(stderr, "err: file model %s tidak lengkap\n", path);
+        return 0;
+    }
     printf("Model dimuat dari %s\n", path);
+    return 1;
 }
