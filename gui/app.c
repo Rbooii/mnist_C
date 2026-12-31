@@ -56,16 +56,16 @@
 #define FX_DIGIT_START       2.90f
 #define FX_END               3.60f
 
-static const SDL_Color C_BG       = {12, 17, 22, 255};
-static const SDL_Color C_PANEL    = {19, 27, 35, 255};
-static const SDL_Color C_PANEL_HI = {27, 38, 48, 255};
-static const SDL_Color C_TRACK    = {23, 32, 41, 255};
-static const SDL_Color C_LINE     = {38, 52, 64, 255};
-static const SDL_Color C_TEXT     = {230, 237, 242, 255};
-static const SDL_Color C_MUTED    = {124, 139, 153, 255};
-static const SDL_Color C_MINT     = {111, 231, 210, 255};
-static const SDL_Color C_AMBER    = {255, 200, 87, 255};
-static const SDL_Color C_ERR      = {255, 130, 130, 255};
+static const SDL_Color C_BG       = {9, 9, 9, 255};
+static const SDL_Color C_PANEL    = {20, 20, 20, 255};
+static const SDL_Color C_PANEL_HI = {34, 34, 34, 255};
+static const SDL_Color C_TRACK    = {26, 26, 26, 255};
+static const SDL_Color C_LINE     = {58, 58, 58, 255};
+static const SDL_Color C_TEXT     = {240, 240, 240, 255};
+static const SDL_Color C_MUTED    = {138, 138, 138, 255};
+static const SDL_Color C_MINT     = {200, 200, 200, 255};
+static const SDL_Color C_AMBER    = {255, 255, 255, 255};
+static const SDL_Color C_ERR      = {255, 255, 255, 255};
 
 typedef struct {
     float v[SRC_PX * SRC_PX];
@@ -269,9 +269,9 @@ static void canvas_upload(App *app) {
         float v = app->canvas.v[i];
         if (v < 0.0f) v = 0.0f;
         if (v > 1.0f) v = 1.0f;
-        Uint8 rr = (Uint8)lroundf(9.0f + (205.0f - 9.0f) * v);
-        Uint8 gg = (Uint8)lroundf(13.0f + (244.0f - 13.0f) * v);
-        Uint8 bb = (Uint8)lroundf(18.0f + (236.0f - 18.0f) * v);
+        Uint8 rr = (Uint8)lroundf(9.0f + (235.0f - 9.0f) * v);
+        Uint8 gg = rr;
+        Uint8 bb = rr;
         px[i] = (0xFFu << 24) | ((Uint32)rr << 16) | ((Uint32)gg << 8) | bb;
     }
     SDL_UpdateTexture(app->canvas_tex, NULL, px, SRC_PX * (int)sizeof(Uint32));
@@ -1188,18 +1188,6 @@ static void draw_frame(SDL_Renderer *r, App *app, const Layout *lo, Uint64 now) 
 
     text_draw(r, app->text, TXT_TITLE, "MNIST Neural Net", 48.0f, 28.0f, C_TEXT);
 
-    const char *status = app->model_ok ? "model siap" : "model tidak siap";
-    float sh = text_height(app->text, TXT_MONO, status);
-    float sw = text_width(app->text, TXT_MONO, status);
-    float sy = 54.0f - sh * 0.5f;
-    text_draw(r, app->text, TXT_MONO, status, (float)WIN_W - 48.0f - sw, sy,
-              app->model_ok ? C_MUTED : C_ERR);
-    SDL_Color st_dot = app->model_ok
-        ? mix_color(C_MINT, C_TEXT, 0.25f + 0.25f * sinf(tsec * 2.2f))
-        : C_ERR;
-    fill_px(r, (float)WIN_W - 48.0f - sw - 16.0f, 54.0f, 8.0f, st_dot);
-    fill_rect(r, 48.0f, 88.0f, (float)WIN_W - 96.0f, 1.0f, C_LINE);
-
     draw_section_label(r, app, "Gambar digit", 48.0f, 112.0f, bc, ac);
     float net_dim = fmaxf(bi, bh);
     draw_section_label(r, app, "Aktivasi jaringan", 440.0f, 112.0f, net_dim, ai || ah);
@@ -1248,7 +1236,6 @@ static void draw_frame(SDL_Renderer *r, App *app, const Layout *lo, Uint64 now) 
         text_wrap(r, app->text, TXT_SMALL, app->hint, 48.0f, 612.0f, 336.0f, app->hint_col);
     }
 
-    fill_rect(r, 48.0f, 728.0f, (float)WIN_W - 96.0f, 1.0f, C_LINE);
     text_draw(r, app->text, TXT_SMALL, "Scroll atau [ ] untuk ubah kuas",
               48.0f, 746.0f, C_MUTED);
     text_right(r, app->text, TXT_SMALL, "Enter prediksi - C hapus - Esc keluar",
